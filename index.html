@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दीपक ऑनलाइन सर्विस - 200+ डिजिटल सेवाएं</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --p-blue: #007bff; --s-green: #28a745; --dark: #333; --light: #f9f9f9; }
+        body { font-family: 'Arial', sans-serif; margin: 0; background: var(--light); color: var(--dark); line-height: 1.6; }
+        header { background: #fff; padding: 20px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .logo { max-width: 150px; border-radius: 10px; }
+        .hero { background: linear-gradient(45deg, #004e92, #000428); color: white; padding: 40px 20px; text-align: center; }
+        .container { max-width: 1100px; margin: auto; padding: 20px; }
+        
+        .search-box { position: sticky; top: 10px; z-index: 100; background: white; padding: 15px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin: -30px auto 30px; width: 90%; max-width: 600px; display: flex; align-items: center; }
+        .search-box input { border: none; outline: none; width: 100%; padding: 10px; font-size: 18px; }
+        
+        .services-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; }
+        .service-card { background: white; padding: 15px; border-radius: 10px; text-align: center; border-bottom: 4px solid var(--p-blue); transition: 0.3s; cursor: pointer; font-weight: bold; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .service-card:hover { transform: scale(1.05); background: #eef7ff; }
+
+        .booking-form { background: white; padding: 30px; border-radius: 20px; margin-top: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 15px; }
+        input, select, button { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd; font-size: 16px; box-sizing: border-box; }
+        button { background: var(--s-green); color: white; font-weight: bold; border: none; cursor: pointer; font-size: 18px; }
+        button:hover { background: #218838; }
+
+        footer { background: #1a1a1a; color: white; padding: 40px 20px; text-align: center; margin-top: 50px; }
+        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); text-decoration: none; z-index: 1000; }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="logo.jpg" alt="Logo" class="logo">
+    <h1 style="color: var(--p-blue); margin: 10px 0;">दीपक ऑनलाइन सर्विस</h1>
+    <p><b>डिजिटल सॉल्यूशन्स फॉर यू</b></p>
+</header>
+
+<div class="hero">
+    <h2>हमारी 200+ सेवाओं का लाभ उठाएं</h2>
+    <p>घर बैठे ऑनलाइन बुकिंग करें और समय बचाएं</p>
+</div>
+
+<div class="container">
+    <div class="search-box">
+        <i class="fa fa-search" style="color: #888; margin-right: 10px;"></i>
+        <input type="text" id="searchInput" placeholder="सर्विस का नाम लिखें (जैसे: पैन, आधार, फॉर्म)..." onkeyup="filterServices()">
+    </div>
+
+    <div class="services-container" id="servicesGrid">
+        </div>
+
+    <div class="booking-form" id="order">
+        <h2 style="text-align: center; color: var(--p-blue);">ऑनलाइन बुकिंग फॉर्म</h2>
+        <div class="form-group">
+            <label>ग्राहक का नाम:</label>
+            <input type="text" id="cName" placeholder="अपना नाम लिखें">
+        </div>
+        <div class="form-group">
+            <label>चुनी गई सर्विस:</label>
+            <select id="cService"></select>
+        </div>
+        <div class="form-group" style="display: flex; gap: 10px;">
+            <div style="flex:1">
+                <label>तारीख:</label>
+                <input type="date" id="cDate">
+            </div>
+            <div style="flex:1">
+                <label>समय:</label>
+                <input type="time" id="cTime">
+            </div>
+        </div>
+        <button onclick="sendToWA()"><i class="fab fa-whatsapp"></i> व्हाट्सएप पर बुकिंग भेजें</button>
+    </div>
+</div>
+
+<footer>
+    <h3>संपर्क विवरण</h3>
+    <p><b>नाम:</b> दीपक मर्सकोले | <b>मो.:</b> 8989801051</p>
+    <p><b>ईमेल:</b> mrdeepakmarskole143@gmail.com</p>
+    <p><b>पता:</b> एच.एन.162/ख दुर्गा मंदिर के पास, ग्राम कोन्डराढाना, पोस्ट पैजनवाड़ा, तहसील परासिया, जिला छिंदवाड़ा (म.प्र.) 480557</p>
+</footer>
+
+<a href="https://wa.me/918989801051" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+    // 210+ Services List
+    const services = [
+        "नया पैन कार्ड", "पैन कार्ड सुधार", "आधार डाउनलोड", "आधार पता सुधार", "आधार मोबाइल लिंक चेक", "आय प्रमाण पत्र", "जाति प्रमाण पत्र", "मूल निवासी प्रमाण पत्र", "ई-श्रम कार्ड", "आयुष्मान कार्ड", "राशन कार्ड नया", "राशन कार्ड नाम जोड़ना", "वोटर आईडी नया", "वोटर आईडी सुधार", "समग्र आईडी केवाईसी", "समग्र आईडी नया सदस्य", "खसरा खतौनी नकल", "जमीन का नक्शा", "पीएम किसान ई-केवाईसी", "पीएम किसान नया रजिस्ट्रेशन", "वृद्धावस्था पेंशन", "विधवा पेंशन", "विकलांग पेंशन", "लेबर कार्ड (मजदूरी कार्ड)", "जन्म प्रमाण पत्र", "मृत्यु प्रमाण पत्र", "विवाह पंजीकरण", "रोजगार पंजीयन", "ड्राइविंग लाइसेंस लर्निंग", "ड्राइविंग लाइसेंस पक्का", "गाड़ी का बीमा (Insurance)", "गाड़ी का टैक्स भुगतान", "रेलवे टिकट बुकिंग", "हवाई जहाज टिकट", "बस टिकट बुकिंग", "होटल बुकिंग", "पासपोर्ट आवेदन", "पुलिस वेरिफिकेशन", "बिजली बिल भुगतान", "पानी बिल भुगतान", "गैस सिलेंडर बुकिंग", "मोबाइल रिचार्ज", "डिश टीवी रिचार्ज", "एलआईसी प्रीमियम", "लोन ईएमआई भुगतान", "बैंक खाता खोलना", "पैसे निकालना (AEPS)", "पैसे जमा करना", "मनी ट्रांसफर", "एटीएम कार्ड आवेदन", "चेक बुक आवेदन", "जीमेल आईडी बनाना", "फेसबुक/इंस्टाग्राम सेटअप", "फोटोकॉपी", "कलर प्रिंट", "लैमिनेशन", "पासपोर्ट साइज फोटो", "टाइपिंग वर्क हिंदी", "टाइपिंग वर्क इंग्लिश", "बायोडाटा (Resume) बनाना", "शादी कार्ड डिजाइन", "विजिटिंग कार्ड", "पम्फलेट डिजाइन", "स्कॉलरशिप फॉर्म", "एमपी ऑनलाइन सभी फॉर्म", "सीएससी सभी सेवाएं", "नवोदय प्रवेश फॉर्म", "कॉलेज एडमिशन फॉर्म", "परीक्षा रिजल्ट चेक", "एडमिट कार्ड डाउनलोड", "व्यापम प्रोफाइल बनाना", "पटवारी फॉर्म", "पुलिस भर्ती फॉर्म", "शिक्षक भर्ती फॉर्म", "सेना भर्ती फॉर्म", "एसएससी फॉर्म", "यूपीएससी फॉर्म", "रेलवे भर्ती फॉर्म", "बैंक भर्ती फॉर्म", "वन रक्षक फॉर्म", "आंगनवाड़ी भर्ती", "कोर्ट केस स्टेटस", "ई-कोर्ट सेवाएं", "डिजिटल सिग्नेचर", "जीएसटी रजिस्ट्रेशन", "जीएसटी रिटर्न", "आयकर रिटर्न (ITR)", "उद्यम आधार (MSME)", "शॉप एक्ट लाइसेंस", "फूड लाइसेंस (FSSAI)", "ट्रेडमार्क रजिस्ट्रेशन", "कंपनी रजिस्ट्रेशन", "पीएप (PF) निकालना", "पीएप केवाईसी", "पेंशनर लाइफ सर्टिफिकेट", "नरेगा जॉब कार्ड", "आवास योजना लिस्ट", "शौचालय योजना", "उज्ज्वला योजना", "लाड़ली बहना योजना", "लाड़ली लक्ष्मी योजना", "संबल कार्ड", "ई-नगरपालिका सेवाएं", "नगर निगम टैक्स", "प्रॉपर्टी टैक्स", "गुमास्ता लाइसेंस", "हथियार लाइसेंस आवेदन", "चरित्र प्रमाण पत्र", "सर्टिफिकेट वेरिफिकेशन", "यूनिवर्सिटी फॉर्म", "माइग्रेशन सर्टिफिकेट", "डिग्री आवेदन", "मार्कशीट सुधार", "ओपन स्कूल फॉर्म", "आईटीआई एडमिशन", "पॉलिटेक्निक फॉर्म", "पीईटी/पीएमटी फॉर्म", "नीट (NEET) फॉर्म", "नेट/सेट फॉर्म", "पीएचडी एंट्रेंस", "वकालतनामा", "एफिडेविट टाइपिंग", "एग्रीमेंट टाइपिंग", "किरायानामा", "नोटरी वर्क", "शपथ पत्र", "आयकर गणना", "टीडीएस रिटर्न", "ई-वे बिल", "डिजिटल लॉकर सेटअप", "उमंग ऐप सेवाएं", "एमपी टॉस (MPTAAS)", "जनसुनवाई आवेदन", "सीएम हेल्पलाइन शिकायत", "आरटीआई आवेदन", "वोटर लिस्ट में नाम चेक", "बीपीएल लिस्ट चेक", "ई-मंडी गेट पास", "मंडी भाव जानकारी", "मृदा स्वास्थ्य कार्ड", "पशु बीमा", "ट्रैक्टर लोन आवेदन", "कृषि यंत्र सब्सिडी", "सोलर पंप योजना", "कुसुम योजना", "बीज लाइसेंस", "खाद लाइसेंस", "दवाई लाइसेंस", "हॉस्पिटल अपॉइंटमेंट", "ब्लड बैंक जानकारी", "दवाई होम डिलीवरी", "कूरियर बुकिंग", "पार्सल ट्रैकिंग", "अमेजॉन/फ्लिपकार्ट ऑर्डर", "ऑनलाइन शॉपिंग रिटर्न", "वेबसाइट बनाना", "डोमेन बुकिंग", "ईमेल मार्केटिंग", "गूगल मैप पर दुकान जोड़ना", "यूट्यूब चैनल सेटअप", "वीडियो एडिटिंग", "ग्राफिक डिजाइनिंग", "लोगो मेकिंग", "सॉफ्टवेयर इंस्टालेशन", "विंडोज फॉर्मेटिंग", "एंटीवायरस डलवाना", "डाटा रिकवरी", "पेनड्राइव बूटेबल बनाना", "पीडीएफ टू वर्ड कनवर्ट", "वर्ड टू पीडीफ", "फाइल कंप्रेस करना", "ऑनलाइन एग्जाम प्रैक्टिस", "टाइपिंग मास्टर कोर्स", "बेसिक कंप्यूटर कोर्स", "सीसीए कोर्स", "टैली कोर्स", "डीटीपी कोर्स", "इंटरनेट सर्फिंग", "ई-बुक डाउनलोड", "सरकारी योजना परामर्श", "कानूनी परामर्श", "टैक्स परामर्श", "करियर काउंसलिंग", "प्रोजेक्ट रिपोर्ट", "बिजनेस प्लान", "कोटेशन बनाना", "इनवॉइस बनाना", "बिलिंग सॉफ्टवेयर", "स्टॉक मैनेजमेंट", "डिजिटल मार्केटिंग", "सोशल मीडिया प्रमोशन", "बल्क एसएमएस", "वॉइस कॉल प्रमोशन"
+    ];
+
+    const grid = document.getElementById('servicesGrid');
+    const select = document.getElementById('cService');
+
+    function loadServices() {
+        services.sort().forEach(s => {
+            // Add to Grid
+            const card = document.createElement('div');
+            card.className = 'service-card';
+            card.innerHTML = s;
+            card.onclick = () => {
+                select.value = s;
+                document.getElementById('order').scrollIntoView({behavior: 'smooth'});
+            };
+            grid.appendChild(card);
+
+            // Add to Dropdown
+            const opt = document.createElement('option');
+            opt.value = s;
+            opt.innerHTML = s;
+            select.appendChild(opt);
+        });
+    }
+
+    function filterServices() {
+        const term = document.getElementById('searchInput').value.toLowerCase();
+        const cards = document.getElementsByClassName('service-card');
+        for (let c of cards) {
+            c.style.display = c.innerText.toLowerCase().includes(term) ? "block" : "none";
+        }
+    }
+
+    function sendToWA() {
+        const name = document.getElementById('cName').value;
+        const srv = document.getElementById('cService').value;
+        const date = document.getElementById('cDate').value;
+        const time = document.getElementById('cTime').value;
+
+        if(!name || !date || !time) { 
+            alert("कृपया नाम, तारीख और समय भरें!"); 
+            return; 
+        }
+
+        const msg = `*नया बुकिंग ऑर्डर*%0A--------------------------%0A*ग्राहक:* ${name}%0A*सेवा:* ${srv}%0A*दिनांक:* ${date}%0A*समय:* ${time}%0A--------------------------%0Aधन्यवाद!`;
+        window.open(`https://wa.me/918989801051?text=${msg}`, '_blank');
+    }
+
+    loadServices();
+</script>
+
+</body>
+</html>
